@@ -1,0 +1,134 @@
+dropship-store/
+├── frontend/
+│ ├── package.json
+{
+"name": "dropship-frontend",
+"private": true,
+"version": "1.0.0",
+"dependencies": {
+"react": "^18.2.0",
+"react-dom": "^18.2.0",
+"react-scripts": "5.0.1"
+},
+"scripts": {
+"start": "react-scripts start",
+"build": "react-scripts build"
+}
+}
+│ ├── public/
+│ │ └── index.html
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dropship Tech Store</title>
+</head>
+<body>
+<div id="root"></div>
+</body>
+</html>
+import React from "react";
+import ReactDOM from "react-dom/client";
+import DropshipStore from "./DropshipStore";
+
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<DropshipStore />);
+│ └── src/
+│ ├── index.js
+│ └── DropshipStore.jsx
+import React from "react";
+
+
+export default function DropshipStore() {
+return (
+<div style={{ fontFamily: "Arial", padding: 20 }}>
+<h1>📱 Tech & Gadget Store</h1>
+<p>Phone accessories, laptops & gadgets delivered to you.</p>
+
+
+<div style={{ border: "1px solid #ccc", padding: 15, marginTop: 20 }}>
+<h2>Wireless Earbuds</h2>
+<p>Price: R499</p>
+<button>Buy Now</button>
+</div>
+
+
+<div style={{ border: "1px solid #ccc", padding: 15, marginTop: 20 }}>
+<h2>Phone Charging Cable</h2>
+<p>Price: R199</p>
+<button>Buy Now</button>
+</div>
+</div>
+);
+}
+│
+├── backend/
+│ ├── package.json
+{
+"name": "dropship-backend",
+"version": "1.0.0",
+"main": "server.js",
+"dependencies": {
+"express": "^4.18.2",
+"cors": "^2.8.5",
+"dotenv": "^16.3.1"
+},
+"scripts": {
+"start": "node server.js"
+}
+}
+│ └── server.js
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+
+app.get("/", (req, res) => {
+res.send("Dropship API running");
+});
+
+
+app.post("/api/order", (req, res) => {
+const { product, price } = req.body;
+res.json({
+success: true,
+message: "Order received",
+product,
+price
+});
+});
+
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log("Server running on port " + PORT));
+│
+├── .env.example
+PORT=5000
+FRONTEND_ORIGIN=https://yourstore.vercel.app
+JWT_SECRET=replace_me
+STRIPE_SECRET_KEY=replace_me
+└── README.md
+# Dropshipping Tech Store
+
+
+## How this works
+- Frontend: React (hosted on Vercel)
+- Backend: Express API (hosted on Render)
+- Customers place orders
+- You pay supplier AFTER customer pays
+
+
+## Deployment
+1. Deploy frontend to Vercel (root: frontend)
+2. Deploy backend to Render (root: backend)
+3. Add environment variables in dashboard
+
+
+## Payments
+Use Stripe or PayFast — never store card data
