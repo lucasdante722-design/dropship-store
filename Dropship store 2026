@@ -1,0 +1,69 @@
+dropship-store/
+  frontend/
+    package.json
+{
+  "name": "dropship-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  }
+}
+
+    public/
+      index.html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropship Tech Store</title>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+    src/
+      index.js
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+      App.js
+import React from "react";
+
+function App() {
+  return (
+    <div style={{ padding: "40px", fontFamily: "Arial" }}>
+      <h1>Lucas Dante Studio</h1>
+      <p>Digital Art • 3D Models • Anime Jackets • Custom Clothing</p>
+
+      <h2>Shop</h2>
+      <ul>
+        <li>3D Models</li>
+        <li>Custom Painted Jackets</li>
+        <li>Anime Artwork</li>
+        <li>Illustrations</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>Email: your@email.com</p>
+    </div>
+  );
+}
+
+export default App;
